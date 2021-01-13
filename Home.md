@@ -1,3 +1,47 @@
 Welcome to the Redbud_genome wiki!
 
 Working directory `/pickett/projects/redbud`
+
+### 1. Juicer analysis
+Juicer is a pipeline to process Hi-C data which are typically used to study chromatin architecture. It transforms raw sequence data into a list of Hi-C contacts which are pairs of genomic positions that were adjacent to each other in 3D space during the experiment.  
+Base directory for this analysis: `/pickett/projects/redbud/analyses/1_juicer_20200112`
+The commands below were used to run juicer on redbud draft genome in fasta format and HiC data - 
+```
+# make a directory called references
+mkdir references
+cd references
+
+# copy the redbud genome to this directory
+cp ../../../assembly/all_p_ctg.fa .
+
+# load BWA
+spack load bwa
+
+# create index files for the genome
+bwa index all_p_ctg.fa
+
+# back up one directory and make a new directory called "restriction_sites"
+mkdir restriction_sites
+cd restriction_sites
+python /pickett/software/juicer/misc/generate_site_positions.py DpnII all_p_ctg ../references/all_p_ctg.fa
+
+# The above command outputs a text file with the restriction site information in each contig. Use the following command to generate a chromosome size file
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' all_p_ctg_DpnII.txt > all_p_ctg_DpnII.chrom.sizes
+
+# make a new folder with a symbolic link for HiC data in it
+mkdir fastq
+cd fastq
+ln -s ../../../raw_data/* .
+
+# run juicer
+nohup bash /pickett/software/juicer/scripts/juicer.sh \
+	-g all_p_ctg \
+	-D /pickett/software/juicer/ \
+	-t 30 \
+	-d /pickett/projects/redbud/analyses/1_juicer_20200112/ \
+	-z ./references/all_p_ctg.fa \
+	-p ./restriction_sites/all_p_ctg_DpnII.chrom.sizes \
+	-y ./restriction_sites/all_p_ctg_DpnII.txt &
+```
+
+

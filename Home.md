@@ -57,9 +57,9 @@ ln -s ../../assembly/all_p_ctg.fa .
 ln -s ../1_juicer_20200112/aligned/merged_nodups.txt .
 
 # first, create soft links for draft fasta assembly and merged_nodups file and then run 3d-dna pipeline
-nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh -merge all_p_ctg.fa merged_nodups.txt &
+nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa merged_nodups.txt &
 
-# NOTE - it ignored -merge flag because it has not been developed yet :(
+# NOTE - it ignored --merge flag because it has not been developed yet :(
 ```
 
 

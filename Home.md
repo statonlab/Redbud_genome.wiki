@@ -44,4 +44,5 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 	-y ./restriction_sites/all_p_ctg_DpnII.txt &
 ```
 
+**NOTE** - Juicer took 2 days to run! It ran fine and successfully created the "merged_nodups.txt" file which is to be used by 3d-dna as input file. However, inter.hic and inter_30.hic files were not created because Java was not properly installed on flora server.
 

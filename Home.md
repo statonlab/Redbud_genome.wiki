@@ -56,6 +56,9 @@ ln -s ../../assembly/all_p_ctg.fa .
 # soft link for merged_nodups file
 ln -s ../1_juicer_20200112/aligned/merged_nodups.txt .
 
+# load GNU parallel - very important
+spack load parallel
+
 # first, create soft links for draft fasta assembly and merged_nodups file and then run 3d-dna pipeline
 nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa merged_nodups.txt &
 

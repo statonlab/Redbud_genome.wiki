@@ -46,3 +46,20 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 
 **NOTE** - Juicer took 2 days to run! It ran fine and successfully created the "merged_nodups.txt" file which is to be used by 3d-dna as input file. However, inter.hic and inter_30.hic files were not created because Java was not properly installed on flora server.
 
+-----------------------
+### 2. 3D-Dna
+3D-Dna is a custom computational pipeline to correct misassembles, anchor, order and orient fragments of DNA based on Hi-C data. Base directory for this analysis - `/pickett/projects/redbud/analyses/2_3d-dna_20200115`. Commands used are as follows - 
+```
+# soft link for draft fasta assembly
+ln -s ../../assembly/all_p_ctg.fa .
+
+# soft link for merged_nodups file
+ln -s ../1_juicer_20200112/aligned/merged_nodups.txt .
+
+# first, create soft links for draft fasta assembly and merged_nodups file and then run 3d-dna pipeline
+nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh -merge all_p_ctg.fa merged_nodups.txt &
+
+# NOTE - it ignored -merge flag because it has not been developed yet :(
+```
+
+

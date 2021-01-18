@@ -67,6 +67,7 @@ nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa mer
 **Got more fragmented output than input contigs**. Follow the [author suggestion](http://www.aidenlab.org/forum.html?place=msg%2F3d-genomics%2F2yxV9gmj-80%2FFFDn4xLlAAAJ) to increase '--editor-repeat-coverage' to 4. 
 
 ```bash
+cd /pickett/projects/redbud/analyses/4_3ddna_20200118
 spack load parellel
 nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 4 ../../assembly/all_p_ctg.fa ../3_juicer_20200116/aligned/merged_nodups.txt &
 ```

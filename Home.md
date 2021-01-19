@@ -46,6 +46,8 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 
 **NOTE** - Juicer took 2 days to run! It ran fine and successfully created the "merged_nodups.txt" file which is to be used by 3d-dna as input file. However, inter.hic and inter_30.hic files were not created because it could not detect Java on my PATH.
 
+**UPDATE** - Since, Juicer didn't run properly the first time, we ran Juicer again, this time making sure that Java is installed and it is in the PATH. The file to be used in further analyses is `/pickett/projects/redbud/analyses/3_juicer_20200116/aligned/merged_nodups.txt`
+
 -----------------------
 ### 2. 3D-Dna
 3D-Dna is a custom computational pipeline to correct misassembles, anchor, order and orient fragments of DNA based on Hi-C data. Base directory for this analysis - `/pickett/projects/redbud/analyses/2_3d-dna_20200115`. Commands used are as follows - 
@@ -64,7 +66,9 @@ nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa mer
 
 # NOTE - it ignored --merge flag because it has not been developed yet :(
 ```
-**NOTE - Got more fragmented output than input contigs**. Follow the [author suggestion](http://www.aidenlab.org/forum.html?place=msg%2F3d-genomics%2F2yxV9gmj-80%2FFFDn4xLlAAAJ) to increase '--editor-repeat-coverage' to 4. 
+**NOTE - Got more fragmented output than input contigs**. Follow the [author suggestion](http://www.aidenlab.org/forum.html?place=msg%2F3d-genomics%2F2yxV9gmj-80%2FFFDn4xLlAAAJ) to increase '--editor-repeat-coverage' to 4.
+
+Base directory for this analysis - `/pickett/projects/redbud/analyses/4_3d-dna_20200118`
 
 ```bash
 cd /pickett/projects/redbud/analyses/4_3ddna_20200118

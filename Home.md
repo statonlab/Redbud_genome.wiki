@@ -75,6 +75,7 @@ cd /pickett/projects/redbud/analyses/4_3ddna_20200118
 spack load parellel
 nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 4 ../../assembly/all_p_ctg.fa ../3_juicer_20200116/aligned/merged_nodups.txt &
 ```
+**RESULT** - The above parameter did not work. The resulting assembly is even more fragmented than the first round with default parameters. 
 
 
 

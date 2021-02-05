@@ -75,7 +75,21 @@ cd /pickett/projects/redbud/analyses/4_3ddna_20200118
 spack load parellel
 nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 4 ../../assembly/all_p_ctg.fa ../3_juicer_20200116/aligned/merged_nodups.txt &
 ```
-**RESULT** - The above parameter did not work. The resulting assembly is even more fragmented than the first round with default parameters. 
+**RESULT** - The above parameter did not work. The resulting assembly is even more fragmented than the first round with default parameters.
+
+**NOTE** - We observed that redbud genome file is contaminated with chloroplast reads. We blasted redbud genome file to cp genome and observed
+that many contigs had alignment length of more than 10 Kb. So, we decided to go the raw reads stage, map all the raw reads to cp genome, filter out any reads which mapped more than 90% to the cp genome, and generate a new assembly with canu and purge_dups. Filtered reads are present here - 
+```
+/pickett/projects/redbud/preads/1_filter_cp/redbud_clean_PBreads.fasta
+```
+
+## 3. Canu assembly
+Base directory - `/pickett/projects/redbud/assembly/canu_run2_20210205`
+Commands used - 
+```bash
+spack load minimap2
+/pickett/software/canu-2.1.1/build/bin/canu -p redbud_canu_no_cp -d . genomeSize=367m maxMemory=500g maxThreads=30 -pacbio ../../preads/1_filter_cp/redbud_clean_PBreads.fasta >& out.txt
+```
 
 
 

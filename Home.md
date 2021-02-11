@@ -91,5 +91,50 @@ spack load minimap2
 /pickett/software/canu-2.1.1/build/bin/canu -p redbud_canu_no_cp -d . genomeSize=367m maxMemory=500g maxThreads=30 -pacbio ../../preads/1_filter_cp/redbud_clean_PBreads.fasta >& out.txt
 ```
 
+## 4. Purge dups
+Base directory - `/pickett/projects/redbud/assembly/5_purged_canu_no_cp_run2_20210208`
+Commands used - 
+```bash
+echo "/pickett/projects/redbud/preads/1_filter_cp/*fasta" > pblist.txt
+
+ln -s ../4_canu_run2_20210205/redbud_canu_no_cp_run2.contigs.fasta .
+
+python /home/bkapoor/purge_dups-1.0.1/scripts/pd_config.py redbud_canu_no_cp_run2.contigs.fasta pblist.txt
+
+spack load minimap2
+export PATH=$PATH:/pickett/software/busco/bin/
+
+python /home/bkapoor/purge_dups-1.0.1/scripts/run_purge_dups.py config.json /home/bkapoor/purge_dups-1.0.1/bin/ redbud -p bash >& out.txt
+```
+
+## 5. Juicer
+Base directory - `/pickett/projects/redbud/analyses_canu_purged_primary/3_juicer_run1_20210208`
+```bash
+mkdir references
+cd references
+
+# copy genome file here
+spack load bwa
+bwa index redbud_no_cp_canu_run2.purged.fa
+
+mkdir restriction_sites
+cd restriction_sites
+python /pickett/software/juicer/misc/generate_site_positions.py DpnII redbud_no_cp_canu_run2.purged ../references/redbud_no_cp_run2.purged.fa
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' redbud_no_cp_canu_run2.purged_DpnII.txt > redbud_no_cp_canu_run2.purged.chrom.sizes
+
+# make sure to load BWA before running this
+nohup bash /pickett/software/juicer/scripts/juicer.sh \
+	-g redbud_canu_no_cp_run2.purged \
+	-D /pickett/software/juicer/ \
+	-t 30 \
+	-d /pickett/projects/redbud/analyses_canu_purged_no_cp/3_juicer_run1_20210208/ \
+	-z ./references/redbud_canu_no_cp_run2.purged.fa \
+	-p ./restriction_sites/redbud_canu_no_cp_run2.purged_DpnII.txt \
+	-y ./restriction_sites/redbud_canu_no_cp_run2.purged.chrom.sizes &
+```
+
+## 6.3d-dna
+The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.
+Base directory - `
 
 

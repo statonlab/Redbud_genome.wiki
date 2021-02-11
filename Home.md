@@ -133,7 +133,7 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 	-y ./restriction_sites/redbud_canu_no_cp_run2.purged.chrom.sizes &
 ```
 
-## 6.3d-dna
+## 6. 3d-dna
 The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.
 Base directory - `
 

@@ -134,7 +134,33 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 ```
 
 ## 6. 3d-dna
-The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.
-Base directory - `
-
+The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.  
+Base directory - `/pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210`  
+Commands used -
+```
+nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 10 --editor-coarse-resolution 50000 --editor-coarse-region 250000 redbud_canu_no_cp_run2.purged.fa merged_nodups.txt &
+```
+So, I think the reason why editor-repeat-coverage of 10 worked here because when we load the hic map in JBAT and with coverage 1D track and hover the mouse on it, the maximum value it has is around 9-9.5 and Olga (author of 3d-dna) suggests putting editor-repeat-coverage more than that value.
+Assembly file - `redbud_canu_no_cp_run2.purged.FINAL.fasta`  
+busco stats - 
+```
+C:98.4%[S:96.5%,D:1.9%],F:1.1%,M:0.5%,n:1614	  
+	1587	Complete BUSCOs (C)			  
+	1557	Complete and single-copy BUSCOs (S)	  
+	30	Complete and duplicated BUSCOs (D)	  
+	18	Fragmented BUSCOs (F)			  
+	9	Missing BUSCOs (M)			  
+	1614	Total BUSCO groups searched
+```
+busco stats for the 7 longest pseudomolecules - 
+```
+C:98.2%[S:96.3%,D:1.9%],F:1.1%,M:0.7%,n:1614	  
+	1585	Complete BUSCOs (C)			  
+	1555	Complete and single-copy BUSCOs (S)	  
+	30	Complete and duplicated BUSCOs (D)	  
+	18	Fragmented BUSCOs (F)			  
+	11	Missing BUSCOs (M)			  
+	1614	Total BUSCO groups searched
+```
+Pretty good! So this is our near complete primary redbud genome assembly. Cheers!
 

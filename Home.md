@@ -168,7 +168,10 @@ Pretty good! So this is our near complete primary redbud genome assembly. Cheers
 Before going into the annotation world, we need to starting making versions of the genome. I should have started versioning from the very beginning but I did not know about the versioning policy back then. So, I will start versioning from this point forward.
 ### Version 1.0 genome
 Cp reads removed from pacbio long raw reads. Assembled with Canu. Removed alternate haplotypes with Purge_Dups. HiC data subsetted down to 60x (160 M reads). Scaffolded using HiC data.  
-File is present here - `/pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/redbud_canu_no_cp_run2.purged.FINAL.fasta`  
-File name will be changed to `redbud_v1.0.fasta` Sounds clean!
+File is present here -
+```
+/pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/
+```  
+New file name `redbud_v1.0.fasta` Sounds clean!
 For this version, all the subsequent analyses will be performed in a new directory - `/pickett/projects/redbud/analyses_v1.0`
 

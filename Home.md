@@ -175,3 +175,15 @@ File is present here -
 New file name `redbud_v1.0.fasta` Sounds clean!
 For this version, all the subsequent analyses will be performed in a new directory - `/pickett/projects/redbud/analyses_v1.0`
 
+Base directory for this analysis - `/pickett/projects/redbud/analyses_v1.0/1_repeatmodeler_run1_20210226`  
+Commands used -
+```
+# install repeat modeler
+conda install -c bioconda repeatmodeler
+
+# build database
+BuildDatabase -name redbud_v1.0 -engine ncbi redbud_v1.0.fasta
+
+# run repeat modeler
+RepeatModeler -pa 8 -database redbud_v1.0 >& repeatmodeler.log &
+```

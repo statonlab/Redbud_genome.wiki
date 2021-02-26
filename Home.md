@@ -165,9 +165,9 @@ C:98.2%[S:96.3%,D:1.9%],F:1.1%,M:0.7%,n:1614
 Pretty good! So this is our near complete primary redbud genome assembly. Cheers!
 
 ## 7. RepeatModeler
-Before going into the annotation world, we need to starting making versions of the genome. I should have started versioning from the very beginning but I did not know about the versioning policy back then. So, I will start versioning from this point forward.
+Before going into the annotation world, we need to start making versions of the genome. I should have started versioning from the very beginning but I did not know about the versioning policy back then. So, I will start versioning from this point forward.
 ### Version 1.0 genome
-Cp reads removed from pacbio long raw reads. Assembled with Canu. Removed alternate haplotypes with Purge_Dups. HiC data subsetted down to 60x (160 M reads). Scaffolded using HiC data.  
+Cp reads removed from pacbio long raw reads. Assembled with Canu. Removed alternate haplotypes with Purge_Dups. HiC data subsetted down to 60x (160 M reads) from 280x. Scaffolded using HiC data.
 File is present here -
 ```
 /pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/

@@ -17,3 +17,8 @@
 * Juicer and scaffolding with HiC
 * Base directory - `/pickett/projects/redbud/analyses/version_2`
 * Pseudo-chromosome level redbud genome file - `/pickett/projects/redbud/version_2/2.1.0/final_files/redbud_v2.2.0.fasta`
+
+### Version 2.3.0 genome
+* Hard masking with Repeat Modeler and Repeat Masker
+* Base directory - `/pickett/projects/redbud/analyses/version_2`
+* File - `/pickett/projects/redbud/version_2/2.2.0/analysis/2_repeatmasker_run1_20210227/redbud_v2.3.0.fasta`

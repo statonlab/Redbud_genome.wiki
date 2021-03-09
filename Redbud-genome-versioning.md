@@ -13,7 +13,7 @@
 * Base directory - `/pickett/projects/redbud/analyses/version_2`
 * Primary contig file - `/pickett/projects/redbud/analyses/version_2/2.1.0/1_purged_canu_20210208/redbud_canu/seqs/redbud_v2.1.0.fasta`
 
-### Version 2.1.0 genome
+### Version 2.2.0 genome
 * Juicer and scaffolding with HiC
 * Base directory - `/pickett/projects/redbud/analyses/version_2`
 * Pseudo-chromosome level redbud genome file - `/pickett/projects/redbud/version_2/2.1.0/final_files/redbud_v2.2.0.fasta`

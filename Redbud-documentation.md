@@ -189,7 +189,7 @@ RepeatModeler -pa 8 -database redbud_v1.0 >& repeatmodeler.log &
 ```
 
 ## 8. RepeatMasker
-This pipeline was used to soft mask the genome which means that the sequences repeat families were converted to lower case nucleotides.  
+This pipeline was used to soft mask the genome which means that the sequences of repeat families were converted to lower case nucleotides.  
 Base directory - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/21_repeatmasker_run1_20210227`  
 Commands used - 
 ```

@@ -1,6 +1,6 @@
 Welcome to the Redbud_genome wiki!
 
-Working directory `/pickett/projects/redbud`
+Working directory `/pickett_flora/projects/redbud`
 
 ### 1. Juicer analysis
 Juicer is a pipeline to process Hi-C data which are typically used to study chromatin architecture. It transforms raw sequence data into a list of Hi-C contacts which are pairs of genomic positions that were adjacent to each other in 3D space during the experiment.  

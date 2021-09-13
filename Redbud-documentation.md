@@ -4,7 +4,7 @@ Working directory `/pickett/projects/redbud`
 
 ### 1. Juicer analysis
 Juicer is a pipeline to process Hi-C data which are typically used to study chromatin architecture. It transforms raw sequence data into a list of Hi-C contacts which are pairs of genomic positions that were adjacent to each other in 3D space during the experiment.  
-Base directory for this analysis: `/pickett/projects/redbud/analyses/1_juicer_20200112`
+Base directory for this analysis: `/pickett_flora/projects/redbud/analyses/1_juicer_20200112`
 The commands below were used to run juicer on redbud draft genome in fasta format and HiC data - 
 ```bash
 # make a directory called references
@@ -23,7 +23,7 @@ bwa index all_p_ctg.fa
 # back up one directory and make a new directory called "restriction_sites"
 mkdir restriction_sites
 cd restriction_sites
-python /pickett/software/juicer/misc/generate_site_positions.py DpnII all_p_ctg ../references/all_p_ctg.fa
+python /pickett_flora/software/juicer/misc/generate_site_positions.py DpnII all_p_ctg ../references/all_p_ctg.fa
 
 # The above command outputs a text file with the restriction site information in each contig. Use the following command to generate a chromosome size file
 awk 'BEGIN{OFS="\t"}{print $1, $NF}' all_p_ctg_DpnII.txt > all_p_ctg_DpnII.chrom.sizes
@@ -34,11 +34,11 @@ cd fastq
 ln -s ../../../raw_data/* .
 
 # run juicer
-nohup bash /pickett/software/juicer/scripts/juicer.sh \
+nohup bash /pickett_flora/software/juicer/scripts/juicer.sh \
 	-g all_p_ctg \
-	-D /pickett/software/juicer/ \
+	-D /pickett_flora/software/juicer/ \
 	-t 30 \
-	-d /pickett/projects/redbud/analyses/1_juicer_20200112/ \
+	-d /pickett_flora/projects/redbud/analyses/1_juicer_20200112/ \
 	-z ./references/all_p_ctg.fa \
 	-p ./restriction_sites/all_p_ctg_DpnII.chrom.sizes \
 	-y ./restriction_sites/all_p_ctg_DpnII.txt &
@@ -46,7 +46,7 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 
 **NOTE** - Juicer took 2 days to run! It ran fine and successfully created the "merged_nodups.txt" file which is to be used by 3d-dna as input file. However, inter.hic and inter_30.hic files were not created because it could not detect Java on my PATH.
 
-**UPDATE** - Since, Juicer didn't run properly the first time, we ran Juicer again, this time making sure that Java is installed and it is in the PATH. The file to be used in further analyses is `/pickett/projects/redbud/analyses/3_juicer_20200116/aligned/merged_nodups.txt`
+**UPDATE** - Since, Juicer didn't run properly the first time, we ran Juicer again, this time making sure that Java is installed and it is in the PATH. The file to be used in further analyses is `/pickett_flora/projects/redbud/analyses/3_juicer_20200116/aligned/merged_nodups.txt`
 
 -----------------------
 ### 2. 3D-Dna
@@ -62,53 +62,53 @@ ln -s ../1_juicer_20200112/aligned/merged_nodups.txt .
 spack load parallel
 
 # first, create soft links for draft fasta assembly and merged_nodups file and then run 3d-dna pipeline
-nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa merged_nodups.txt &
+nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --merge all_p_ctg.fa merged_nodups.txt &
 
 # NOTE - it ignored --merge flag because it has not been developed yet :(
 ```
 **NOTE - Got more fragmented output than input contigs**. Follow the [author suggestion](http://www.aidenlab.org/forum.html?place=msg%2F3d-genomics%2F2yxV9gmj-80%2FFFDn4xLlAAAJ) to increase '--editor-repeat-coverage' to 4.
 
-Base directory for this analysis - `/pickett/projects/redbud/analyses/4_3d-dna_20200118`
+Base directory for this analysis - `/pickett_flora/projects/redbud/analyses/4_3d-dna_20200118`
 
 ```bash
-cd /pickett/projects/redbud/analyses/4_3ddna_20200118
+cd /pickett_flora/projects/redbud/analyses/4_3ddna_20200118
 spack load parellel
-nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 4 ../../assembly/all_p_ctg.fa ../3_juicer_20200116/aligned/merged_nodups.txt &
+nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 4 ../../assembly/all_p_ctg.fa ../3_juicer_20200116/aligned/merged_nodups.txt &
 ```
 **RESULT** - The above parameter did not work. The resulting assembly is even more fragmented than the first round with default parameters.
 
 **NOTE** - We observed that redbud genome file is contaminated with chloroplast reads. We blasted redbud genome file to cp genome and observed
 that many contigs had alignment length of more than 10 Kb. So, we decided to go the raw reads stage, map all the raw reads to cp genome, filter out any reads which mapped more than 90% to the cp genome, and generate a new assembly with canu and purge_dups. Filtered reads are present here - 
 ```
-/pickett/projects/redbud/preads/1_filter_cp/redbud_clean_PBreads.fasta
+/pickett_flora/projects/redbud/preads/1_filter_cp/redbud_clean_PBreads.fasta
 ```
 
 ## 3. Canu assembly
-Base directory - `/pickett/projects/redbud/assembly/canu_run2_20210205`
+Base directory - `/pickett_flora/projects/redbud/assembly/canu_run2_20210205`
 Commands used - 
 ```bash
 spack load minimap2
-/pickett/software/canu-2.1.1/build/bin/canu -p redbud_canu_no_cp -d . genomeSize=367m maxMemory=500g maxThreads=30 -pacbio ../../preads/1_filter_cp/redbud_clean_PBreads.fasta >& out.txt
+/pickett_flora/software/canu-2.1.1/build/bin/canu -p redbud_canu_no_cp -d . genomeSize=367m maxMemory=500g maxThreads=30 -pacbio ../../preads/1_filter_cp/redbud_clean_PBreads.fasta >& out.txt
 ```
 
 ## 4. Purge dups
-Base directory - `/pickett/projects/redbud/assembly/5_purged_canu_no_cp_run2_20210208`
+Base directory - `/pickett_flora/projects/redbud/assembly/5_purged_canu_no_cp_run2_20210208`
 Commands used - 
 ```bash
-echo "/pickett/projects/redbud/preads/1_filter_cp/*fasta" > pblist.txt
+echo "/pickett_flora/projects/redbud/preads/1_filter_cp/*fasta" > pblist.txt
 
 ln -s ../4_canu_run2_20210205/redbud_canu_no_cp_run2.contigs.fasta .
 
 python /home/bkapoor/purge_dups-1.0.1/scripts/pd_config.py redbud_canu_no_cp_run2.contigs.fasta pblist.txt
 
 spack load minimap2
-export PATH=$PATH:/pickett/software/busco/bin/
+export PATH=$PATH:/pickett_flora/software/busco/bin/
 
 python /home/bkapoor/purge_dups-1.0.1/scripts/run_purge_dups.py config.json /home/bkapoor/purge_dups-1.0.1/bin/ redbud -p bash >& out.txt
 ```
 
 ## 5. Juicer
-Base directory - `/pickett/projects/redbud/analyses_canu_purged_primary/3_juicer_run1_20210208`
+Base directory - `/pickett_flora/projects/redbud/analyses_canu_purged_primary/3_juicer_run1_20210208`
 ```bash
 mkdir references
 cd references
@@ -119,15 +119,15 @@ bwa index redbud_no_cp_canu_run2.purged.fa
 
 mkdir restriction_sites
 cd restriction_sites
-python /pickett/software/juicer/misc/generate_site_positions.py DpnII redbud_no_cp_canu_run2.purged ../references/redbud_no_cp_run2.purged.fa
+python /pickett_flora/software/juicer/misc/generate_site_positions.py DpnII redbud_no_cp_canu_run2.purged ../references/redbud_no_cp_run2.purged.fa
 awk 'BEGIN{OFS="\t"}{print $1, $NF}' redbud_no_cp_canu_run2.purged_DpnII.txt > redbud_no_cp_canu_run2.purged.chrom.sizes
 
 # make sure to load BWA before running this
-nohup bash /pickett/software/juicer/scripts/juicer.sh \
+nohup bash /pickett_flora/software/juicer/scripts/juicer.sh \
 	-g redbud_canu_no_cp_run2.purged \
-	-D /pickett/software/juicer/ \
+	-D /pickett_flora/software/juicer/ \
 	-t 30 \
-	-d /pickett/projects/redbud/analyses_canu_purged_no_cp/3_juicer_run1_20210208/ \
+	-d /pickett_flora/projects/redbud/analyses_canu_purged_no_cp/3_juicer_run1_20210208/ \
 	-z ./references/redbud_canu_no_cp_run2.purged.fa \
 	-p ./restriction_sites/redbud_canu_no_cp_run2.purged_DpnII.txt \
 	-y ./restriction_sites/redbud_canu_no_cp_run2.purged.chrom.sizes &
@@ -135,10 +135,10 @@ nohup bash /pickett/software/juicer/scripts/juicer.sh \
 
 ## 6. 3d-dna
 The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.  
-Base directory - `/pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210`  
+Base directory - `/pickett_flora/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210`  
 Commands used -
 ```
-nohup bash /pickett/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 10 --editor-coarse-resolution 50000 --editor-coarse-region 250000 redbud_canu_no_cp_run2.purged.fa merged_nodups.txt &
+nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 10 --editor-coarse-resolution 50000 --editor-coarse-region 250000 redbud_canu_no_cp_run2.purged.fa merged_nodups.txt &
 ```
 So, I think the reason why editor-repeat-coverage of 10 worked here because when we load the hic map in JBAT and with coverage 1D track and hover the mouse on it, the maximum value it has is around 9-9.5 and Olga (author of 3d-dna) suggests putting editor-repeat-coverage more than that value.
 Assembly file - `redbud_canu_no_cp_run2.purged.FINAL.fasta`  
@@ -170,12 +170,12 @@ Before going into the annotation world, we need to start making versions of the 
 Cp reads removed from pacbio long raw reads. Assembled with Canu. Removed alternate haplotypes with Purge_Dups. HiC data subsetted down to 60x (160 M reads) from 280x. Scaffolded using subsetted HiC data.  
 File is present here -
 ```
-/pickett/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/
+/pickett_flora/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/
 ```  
 New file name `redbud_v1.0.fasta` Sounds clean!
-For this version, all the subsequent analyses will be performed in a new directory - `/pickett/projects/redbud/analyses_v1.0`
+For this version, all the subsequent analyses will be performed in a new directory - `/pickett_flora/projects/redbud/analyses_v1.0`
 
-Base directory for this analysis - `/pickett/projects/redbud/analyses_v1.0/1_repeatmodeler_run1_20210226`  
+Base directory for this analysis - `/pickett_flora/projects/redbud/analyses_v1.0/1_repeatmodeler_run1_20210226`  
 Commands used -
 ```
 # install repeat modeler

@@ -187,3 +187,23 @@ BuildDatabase -name redbud_v1.0 -engine ncbi redbud_v1.0.fasta
 # run repeat modeler
 RepeatModeler -pa 8 -database redbud_v1.0 >& repeatmodeler.log &
 ```
+
+## 8. RepeatMasker
+This pipeline was used to soft mask the genome which means that the sequences repeat families were converted to lower case nucleotides.  
+Base directory - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/21_repeatmasker_run1_20210227`  
+Commands used - 
+```
+# soft link for the repeat sequences from repeat modeler
+ln -s ../1_repeatmodeler_run1_20210226/redbud_v1.0-repeat-families.fa .
+
+# soft link redbud genome file
+ln -s ../../analyses_canu_purged_primary/11_3d_dna_run7_20210210/redbud_v1.0.fasta .
+
+# run repeat masker
+nohup RepeatMasker -lib redbud_v1.0-repeat-families.fa -pa 20 -nolow -xsmall -gff redbud_v1.0.fasta -dir /pickett/projects/redbud/analyses_v1.0/2_repeatmasker_run1_20210227/ &
+
+# process repeats
+ProcessRepeats -species eudicotyledons redbud_v1.0.fasta.cat.gz 
+```
+
+Soft-masked genome file - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/21_repeatmasker_run1_20210227/redbud_v2.2.0_softmasked.fasta`

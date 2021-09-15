@@ -6,7 +6,7 @@
 ## Version 2.0 genome
 * Found chloroplast contamination in version 1.0 assembly. Mapped pacbio long reads to redbud chloroplast genome. Filtered out reads which mapped 90% or more. Redid assembly using filtered reads with Canu.
 * Base directory - `/pickett_flora/projects/redbud/analyses/version_2`
-* Primary conitg file - `/pickett_flora/projects/redbud/analyses/version_2/2.0.0/1_canu_20210205/redbud_v2.0.0.fasta`
+* Primary conitg file - `/pickett_flora/projects/redbud/version_2/2.0.0/final_files/redbud_v2.0.0.fasta`
 
 ### Version 2.1.0 genome
 * Removed haplotypic duplications with purge_dups

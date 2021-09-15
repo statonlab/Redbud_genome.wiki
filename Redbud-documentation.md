@@ -80,7 +80,7 @@ nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --editor-repeat-co
 **NOTE** - We observed that redbud genome file is contaminated with chloroplast reads. We blasted redbud genome file to cp genome and observed
 that many contigs had alignment length of more than 10 Kb. So, we decided to go the raw reads stage, map all the raw reads to cp genome, filter out any reads which mapped more than 90% to the cp genome, and generate a new assembly with canu and purge_dups. Filtered reads are present here - 
 ```
-/pickett_flora/projects/redbud/preads/1_filter_cp/redbud_clean_PBreads.fasta
+/pickett_flora/projects/redbud/version_2/2.0.0/analysis/1_filter_cp/redbud_clean_PBreads.fasta
 ```
 
 ## 3. Canu assembly

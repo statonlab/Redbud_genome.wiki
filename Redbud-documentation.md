@@ -84,7 +84,7 @@ that many contigs had alignment length of more than 10 Kb. So, we decided to go 
 ```
 
 ## 3. Canu assembly
-Base directory - `/pickett_flora/projects/redbud/assembly/canu_run2_20210205`
+Base directory - `/pickett_flora/projects/redbud/version_2/2.0.0/analysis/2_canu_20210205`
 Commands used - 
 ```bash
 spack load minimap2
@@ -92,7 +92,7 @@ spack load minimap2
 ```
 
 ## 4. Purge dups
-Base directory - `/pickett_flora/projects/redbud/assembly/5_purged_canu_no_cp_run2_20210208`
+Base directory - `/pickett_flora/projects/redbud/version_2/2.1.0/analysis/1_purged_canu_20210208`
 Commands used - 
 ```bash
 echo "/pickett_flora/projects/redbud/preads/1_filter_cp/*fasta" > pblist.txt
@@ -108,7 +108,7 @@ python /home/bkapoor/purge_dups-1.0.1/scripts/run_purge_dups.py config.json /hom
 ```
 
 ## 5. Juicer
-Base directory - `/pickett_flora/projects/redbud/analyses_canu_purged_primary/3_juicer_run1_20210208`
+Base directory - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/3_juicer_run1_20210208`
 ```bash
 mkdir references
 cd references
@@ -135,7 +135,7 @@ nohup bash /pickett_flora/software/juicer/scripts/juicer.sh \
 
 ## 6. 3d-dna
 The main challenge for us was to properly implement 3d-dna pipeline. Because for muscadine and redbud we were getting more fragmented assembly than the input one. So, after consulting forums many times and trying different parameters, these are the commands that gave us the best result.  
-Base directory - `/pickett_flora/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210`  
+Base directory - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/11_3d_dna_run7_20210210`  
 Commands used -
 ```
 nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --editor-repeat-coverage 10 --editor-coarse-resolution 50000 --editor-coarse-region 250000 redbud_canu_no_cp_run2.purged.fa merged_nodups.txt &
@@ -165,17 +165,7 @@ C:98.2%[S:96.3%,D:1.9%],F:1.1%,M:0.7%,n:1614
 Pretty good! So this is our near complete primary redbud genome assembly. Cheers!
 
 ## 7. RepeatModeler
-Before going into the annotation world, we need to start making versions of the genome. I should have started versioning from the very beginning but I did not know about the versioning policy back then. So, I will start versioning from this point forward.
-### Version 1.0 genome
-Cp reads removed from pacbio long raw reads. Assembled with Canu. Removed alternate haplotypes with Purge_Dups. HiC data subsetted down to 60x (160 M reads) from 280x. Scaffolded using subsetted HiC data.  
-File is present here -
-```
-/pickett_flora/projects/redbud/analyses_canu_purged_primary/11_3d_dna_run7_20210210/
-```  
-New file name `redbud_v1.0.fasta` Sounds clean!
-For this version, all the subsequent analyses will be performed in a new directory - `/pickett_flora/projects/redbud/analyses_v1.0`
-
-Base directory for this analysis - `/pickett_flora/projects/redbud/analyses_v1.0/1_repeatmodeler_run1_20210226`  
+Base directory for this analysis - `/pickett_flora/projects/redbud/version_2/2.2.0/analysis/20_repeatmodeler_run1_20210226`  
 Commands used -
 ```
 # install repeat modeler

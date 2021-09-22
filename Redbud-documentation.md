@@ -2,7 +2,7 @@ Welcome to the Redbud_genome wiki!
 
 Working directory `/pickett_flora/projects/redbud`
 
-### 1. Juicer analysis
+## 1. Juicer analysis
 Juicer is a pipeline to process Hi-C data which are typically used to study chromatin architecture. It transforms raw sequence data into a list of Hi-C contacts which are pairs of genomic positions that were adjacent to each other in 3D space during the experiment.  
 Base directory for this analysis: `/pickett_flora/projects/redbud/analyses/1_juicer_20200112`
 The commands below were used to run juicer on redbud draft genome in fasta format and HiC data - 
@@ -49,7 +49,7 @@ nohup bash /pickett_flora/software/juicer/scripts/juicer.sh \
 **UPDATE** - Since, Juicer didn't run properly the first time, we ran Juicer again, this time making sure that Java is installed and it is in the PATH. The file to be used in further analyses is `/pickett_flora/projects/redbud/analyses/3_juicer_20200116/aligned/merged_nodups.txt`
 
 -----------------------
-### 2. 3D-Dna
+## 2. 3D-Dna
 3D-Dna is a custom computational pipeline to correct misassembles, anchor, order and orient fragments of DNA based on Hi-C data. Base directory for this analysis - `/pickett/projects/redbud/analyses/2_3d-dna_20200115`. Commands used are as follows - 
 ```bash
 # soft link for draft fasta assembly

@@ -102,7 +102,7 @@ The number of Ns is 0
 N50: 250283
 L50: 338
 N90: 52795
-L50: 2977
+L90: 2977
 ```
 
 ## 4. Purge dups
@@ -132,7 +132,7 @@ The number of Ns is 8717
 N50: 1259476
 L50: 66
 N90: 184304
-L50: 315
+L90: 315
 ```
 
 ## 5. Juicer
@@ -180,7 +180,8 @@ The smallest contig is 1000
 The number of Ns is 321788
 N50: 40703182
 L50: 4
-N90: 337
+N90: 33779695
+L90: 7
 ```  
 busco stats - 
 ```

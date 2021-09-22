@@ -90,6 +90,20 @@ Commands used -
 spack load minimap2
 /pickett_flora/software/canu-2.1.1/build/bin/canu -p redbud_canu_no_cp -d . genomeSize=367m maxMemory=500g maxThreads=30 -pacbio ../../preads/1_filter_cp/redbud_clean_PBreads.fasta >& out.txt
 ```
+Stats - 
+```
+The file is redbud_v2.0.0.fasta
+The number of contigs is 4683
+The total length of the contigs is 601495741
+The average length of the contigs is 128442.396113602
+The largest contig is 11444105
+The smallest contig is 5538
+The number of Ns is 0
+N50: 250283
+L50: 338
+N90: 52795
+L50: 2977
+```
 
 ## 4. Purge dups
 Base directory - `/pickett_flora/projects/redbud/version_2/2.1.0/analysis/1_purged_canu_20210208`
@@ -105,6 +119,20 @@ spack load minimap2
 export PATH=$PATH:/pickett_flora/software/busco/bin/
 
 python /home/bkapoor/purge_dups-1.0.1/scripts/run_purge_dups.py config.json /home/bkapoor/purge_dups-1.0.1/bin/ redbud -p bash >& out.txt
+```
+Stats - 
+```
+The file is redbud_v2.1.0.fasta
+The number of contigs is 803
+The total length of the contigs is 316101702
+The average length of the contigs is 393650.936488169
+The largest contig is 11444105
+The smallest contig is 5447
+The number of Ns is 8717
+N50: 1259476
+L50: 66
+N90: 184304
+L50: 315
 ```
 
 ## 5. Juicer
@@ -142,6 +170,18 @@ nohup bash /pickett_flora/software/3d-dna/run-asm-pipeline.sh --editor-repeat-co
 ```
 So, I think the reason why editor-repeat-coverage of 10 worked here because when we load the hic map in JBAT and with coverage 1D track and hover the mouse on it, the maximum value it has is around 9-9.5 and Olga (author of 3d-dna) suggests putting editor-repeat-coverage more than that value.
 Assembly file - `redbud_canu_no_cp_run2.purged.FINAL.fasta`  
+Assembly stats - 
+```
+The number of contigs is 494
+The total length of the contigs is 316414773
+The average length of the contigs is 640515.734817814
+The largest contig is 52567638
+The smallest contig is 1000
+The number of Ns is 321788
+N50: 40703182
+L50: 4
+N90: 337
+```  
 busco stats - 
 ```
 C:98.4%[S:96.5%,D:1.9%],F:1.1%,M:0.5%,n:1614	  

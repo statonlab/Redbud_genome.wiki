@@ -84,7 +84,7 @@ that many contigs had alignment length of more than 10 Kb. So, we decided to go 
 ```
 
 ## 3. Canu assembly
-Base directory - `/pickett_flora/projects/redbud/version_2/2.0.0/analysis/2_canu_20210205`
+Base directory - `/pickett_flora/projects/redbud/version_2/2.0.0/analysis/2_canu_20210205`  
 Commands used - 
 ```bash
 spack load minimap2
